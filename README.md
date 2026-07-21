@@ -1,32 +1,37 @@
-A collection of verilog projects
+# Verilog Digital Design Portfolio
 
-projects currently done 
+A collection of foundational to intermediate Verilog HDL project implementations, ranging from basic logic gates to finite state machines (FSMs). Each directory includes behavioral/structural module definitions along with testbenches for simulation.
 
-A. Elementary boolean gates
+---
 
-1. and gate 
-2. or gate
-3. xor gate
-4. nand gate
-5. nor gate
-6. nxor gate
+## 📁 Repository Structure
 
-B. Combinational Circuit
-
-1. Half adder
-2. Full adder
-3. complementer circuit
-4. Bcd decoder
-5.  9 to 4 Encoder
-6. Unsigned addition and subtraction
-7. signed addition and subtraction
-8. comparator
-
-C. Sequencial Circuits
-i. Latches
- 1. SR-LATCH
- 2. JK-LATCH
- 3. D-LATCH
-D.    FSM
-- MOORE FSM
-- MEARLY FSM
+```text
+.
+├── A-Elementary-Boolean-Gates/
+│   ├── 1_and_gate/
+│   ├── 2_or_gate/
+│   ├── 3_xor_gate/
+│   ├── 4_nand_gate/
+│   ├── 5_nor_gate/
+│   └── 6_xnor_gate/
+│
+├── B-Combinational-Circuits/
+│   ├── 1_half_adder/
+│   ├── 2_full_adder/
+│   ├── 3_complementer_circuit/
+│   ├── 4_bcd_decoder/
+│   ├── 5_9_to_4_encoder/
+│   ├── 6_unsigned_add_sub/
+│   ├── 7_signed_add_sub/
+│   └── 8_comparator/
+│
+├── C-Sequential-Circuits/
+│   └── Latches/
+│       ├── 1_sr_latch/
+│       ├── 2_jk_latch/
+│       └── 3_d_latch/
+│
+└── D-Finite-State-Machines/
+    ├── moore_fsm/
+    └── mealy_fsm/
