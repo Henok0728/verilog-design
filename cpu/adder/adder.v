@@ -4,8 +4,7 @@ module adder(
     output [7:0] result,
     output overflow
     );
-    wire [7:0] b_mode,carry;
-    assign b_mode = b ^ {8{control}};
+    wire [7:0] b_mode,carry,ze;
 
 
 endmodule
