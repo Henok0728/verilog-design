@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module generate_tb;
+module xor_gate_tb;
 
     // Inputs
     reg [7:0] a, b;
@@ -8,7 +8,7 @@ module generate_tb;
     wire [7:0] result;
 
     // Instantiate the Unit Under Test (UUT)
-    generate uut (
+    xor_gate uut (
         .a(a), 
         .b(b), 
         .result(result)
@@ -26,3 +26,5 @@ module generate_tb;
         #10; // Wait for global reset and -2 - (- 2) = 0
         a=8'b10000010;b=8'b10000010;#10;
         $display("Add: result %b", result);
+    end
+endmodule
