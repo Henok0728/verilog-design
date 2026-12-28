@@ -1,10 +1,11 @@
-module carry_lookhead(
+module carry_lookhead_adder_sub(
     input [7:0] a,
     input [7:0] b,
     input control,
     output [7:0] result
     );
-    wire [7:0] b_mode,carry,generator,propagator;
+    wire [7:0] b_mode,c,carry,generator,propagator;
+    wire zero,negative,sign,overflow;
     xor_gate complement(
        .a(b),
        .b({8{control}}),
@@ -27,5 +28,9 @@ module carry_lookhead(
             c[i] = propagator[i-1] | (generator[i-1] & c[i-1]);
         end
     end
-    assign result = generator ^ c;
+    assign carry = generator ^ c;
+    assign result = propagator ^ carry;
+    assign overflow = c[7] ^ c[6];
+    assign sign = result[7];
+    assign zero = ~|result;
 endmodule
