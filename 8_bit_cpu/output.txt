@@ -1,0 +1,43 @@
+How to run this verilog files 101?
+
+- We used iVerilog to test this project
+- iverilog -g2005 -o cpu_sim.out cpu.v cpu_tb.V
+-  This generates for output runnable excutable file cpu_simout 
+which can be run using ./cpu_sim.out 
+
+
+
+the output txt for this project:
+
+VCD info: dumpfile alu8_cpu8.vcd opened for output.
+[PASS][ALU ADD_OK] A=15 B=22 SEL=000 -> Y=37 Z=0 N=0 V=0
+[PASS][ALU ADD_OVF] A=7f B=01 SEL=000 -> Y=80 Z=0 N=1 V=1
+[PASS][ALU SUB_ZERO] A=10 B=10 SEL=001 -> Y=00 Z=1 N=0 V=0
+[PASS][ALU SUB_OVF] A=80 B=01 SEL=001 -> Y=7f Z=0 N=0 V=1
+[PASS][ALU AND] A=f0 B=3c SEL=010 -> Y=30 Z=0 N=0 V=0
+[PASS][ALU OR] A=f0 B=0f SEL=011 -> Y=ff Z=0 N=1 V=0
+[PASS][ALU NOT_FF] A=00 B=00 SEL=100 -> Y=ff Z=0 N=1 V=0
+[PASS][ALU SHL] A=81 B=00 SEL=101 -> Y=02 Z=0 N=0 V=0
+[PASS][ALU SHR] A=81 B=00 SEL=110 -> Y=40 Z=0 N=0 V=0
+[PASS][ALU PASS_A] A=a5 B=00 SEL=111 -> Y=a5 Z=0 N=1 V=0
+[CPU LDI A, 7E           ] PC=01 IR=c0 MAR=00 MBR=00 BUS=7e | A=7e B=00 C=00 D=00 | Z=0 N=0 V=0
+[CPU INC A -> 7F         ] PC=02 IR=e0 MAR=00 MBR=00 BUS=7f | A=7f B=00 C=00 D=00 | Z=0 N=0 V=0
+[CPU LDI B, 01           ] PC=03 IR=c4 MAR=00 MBR=00 BUS=01 | A=7f B=01 C=00 D=00 | Z=0 N=0 V=0
+[CPU ADD A,B (OVF)       ] PC=04 IR=01 MAR=00 MBR=00 BUS=80 | A=80 B=01 C=00 D=00 | Z=0 N=1 V=1
+[CPU STORE A -> [20]     ] PC=05 IR=80 MAR=20 MBR=80 BUS=80 | A=80 B=01 C=00 D=00 | Z=0 N=1 V=1
+[CPU LDI C, 20           ] PC=06 IR=c8 MAR=20 MBR=80 BUS=20 | A=80 B=01 C=20 D=00 | Z=0 N=0 V=0
+[CPU STORE C -> [21]     ] PC=07 IR=88 MAR=21 MBR=20 BUS=20 | A=80 B=01 C=20 D=00 | Z=0 N=0 V=0
+[CPU LOAD D, [[21]]      ] PC=08 IR=7c MAR=20 MBR=80 BUS=80 | A=80 B=01 C=20 D=80 | Z=0 N=1 V=0
+[CPU CMP D, A (Z=1)      ] PC=09 IR=dc MAR=20 MBR=80 BUS=00 | A=80 B=01 C=20 D=80 | Z=1 N=0 V=0
+[CPU JZ 50 (taken)       ] PC=50 IR=b0 MAR=20 MBR=80 BUS=00 | A=80 B=01 C=20 D=80 | Z=1 N=0 V=0
+[CPU DEC B -> 00         ] PC=51 IR=f4 MAR=20 MBR=80 BUS=00 | A=80 B=00 C=20 D=80 | Z=1 N=0 V=0
+[CPU JMP 10              ] PC=10 IR=a0 MAR=20 MBR=80 BUS=00 | A=80 B=00 C=20 D=80 | Z=1 N=0 V=0
+[CPU AND A, D            ] PC=11 IR=23 MAR=20 MBR=80 BUS=80 | A=80 B=00 C=20 D=80 | Z=0 N=1 V=0
+[CPU OR A, B             ] PC=12 IR=31 MAR=20 MBR=80 BUS=80 | A=80 B=00 C=20 D=80 | Z=0 N=1 V=0
+[CPU SHL A               ] PC=13 IR=50 MAR=20 MBR=80 BUS=00 | A=00 B=00 C=20 D=80 | Z=1 N=0 V=0
+[CPU SHR A               ] PC=14 IR=60 MAR=20 MBR=80 BUS=00 | A=00 B=00 C=20 D=80 | Z=1 N=0 V=0
+[CPU NOT A               ] PC=15 IR=40 MAR=20 MBR=80 BUS=ff | A=ff B=00 C=20 D=80 | Z=0 N=1 V=0
+[CPU MOV C, A            ] PC=16 IR=98 MAR=20 MBR=80 BUS=ff | A=ff B=00 C=ff D=80 | Z=0 N=1 V=0
+[PASS][CPU ASSERT] Final state A=ff PC=16 ZERO=0 NEGATIVE=1
+ALL ALU AND CPU TESTS PASSED.
+cpu_tb.v:211: $finish called at 400000 (1ps)
